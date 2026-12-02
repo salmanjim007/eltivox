@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELTRIVOX — Elevate Your Everyday.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar">
+    <span>COMPLIMENTARY GIFT PACKAGING ON ALL ORDERS • DHAKA ৳70 | OUTSIDE DHAKA ৳130</span>
+  </div>
+
+  <!-- Minimalist Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand-logo">ELTRIVOX</a>
+      <nav class="nav-links">
+        <a href="#collections">Collections</a>
+        <a href="#curated">Curated</a>
+        <button class="nav-text-btn" onclick="openTrackModal()">Track Order</button>
+      </nav>
+      <div class="nav-actions">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Search pieces..." oninput="filterProducts()" />
+        </div>
+        <button class="cart-trigger" onclick="toggleCart(true)">
+          BAG (<span id="cartCount">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Split Editorial Hero (Distinct from Ahabib) -->
+  <section class="hero-split">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">CURATED MULTI-CATEGORY MARKETPLACE</p>
+        <h1>Elevate Your<br /><span>Everyday.</span></h1>
+        <p class="hero-desc">
+          Thoughtfully selected essentials across fashion, accessories, lifestyle, and modern tech—crafted for quiet luxury.
+        </p>
+        <div class="hero-cta-group">
+          <a href="#collections" class="btn-gold">Explore Collection</a>
+          <button class="btn-outline" onclick="openTrackModal()">Track Your Order</button>
+        </div>
+        <div class="hero-metrics">
+          <div><strong>100%</strong><span>Authentic Curation</span></div>
+          <div><strong>24–72h</strong><span>Nationwide Dispatch</span></div>
+          <div><strong>COD / MFS</strong><span>bKash • Nagad • Rocket</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-frame">
+          <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1000&q=80" alt="ELTRIVOX Signature" />
+          <div class="hero-caption">EDITION 01 — TIMELESS OBJECTS</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dynamic Category & Product Marketplace -->
+  <section id="collections" class="catalog-section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">BROWSE BY CATEGORY</p>
+          <h2>The Marketplace</h2>
+        </div>
+        <div id="categoryTabs" class="category-pills">
+          <button class="pill active" data-cat="ALL" onclick="selectCategory('ALL', this)">All Pieces</button>
+        </div>
+      </div>
+
+      <div id="productGrid" class="product-grid">
+        <div class="loading-state">Loading curated pieces...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brand Values Strip -->
+  <section id="curated" class="pillars-section">
+    <div class="container pillars-grid">
+      <div class="pillar-card">
+        <span class="pillar-num">01</span>
+        <h3>Refined Selection</h3>
+        <p>Every category is curated with strict attention to finish, durability, and understated elegance.</p>
+      </div>
+      <div class="pillar-card">
+        <span class="pillar-num">02</span>
+        <h3>Seamless Checkout</h3>
+        <p>Pay effortlessly via Cash on Delivery, bKash, Nagad, or Rocket with instant order ID tracking.</p>
+      </div>
+      <div class="pillar-card">
+        <span class="pillar-num">03</span>
+        <h3>Direct Concierge</h3>
+        <p>Need sizing or product details? Reach our WhatsApp desk directly before or after ordering.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand-logo">ELTRIVOX</div>
+        <p class="footer-tagline">Elevate Your Everyday.</p>
+        <p class="footer-muted">Multi-category luxury minimalist marketplace delivering across Bangladesh.</p>
+      </div>
+      <div>
+        <h4>Delivery & Payments</h4>
+        <p>Inside Dhaka: ৳70</p>
+        <p>Outside Dhaka: ৳130</p>
+        <p>Methods: COD, bKash, Nagad, Rocket</p>
+      </div>
+      <div>
+        <h4>Client Concierge</h4>
+        <p>WhatsApp: <a href="https://wa.me/8801618620876" target="_blank">01618620876</a></p>
+        <p>Email: salmanjim044@gmail.com</p>
+        <p><a href="admin.html" class="admin-subtle-link">Merchant Portal →</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © <span id="yearSpan"></span> ELTRIVOX. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Concierge -->
+  <a href="https://wa.me/8801618620876?text=Hello%20ELTRIVOX%2C%20I%20would%20like%20to%20inquire%20about%20a%20product." target="_blank" class="whatsapp-float">
+    WhatsApp Concierge
+  </a>
+
+  <!-- Slide-Over Shopping Bag & Checkout Drawer -->
+  <div id="cartOverlay" class="drawer-overlay" onclick="toggleCart(false)"></div>
+  <aside id="cartDrawer" class="cart-drawer">
+    <div class="drawer-head">
+      <h3>Your Bag</h3>
+      <button class="close-btn" onclick="toggleCart(false)">✕</button>
+    </div>
+
+    <div id="cartItems" class="cart-items"></div>
+
+    <form id="checkoutForm" class="checkout-box" onsubmit="placeOrder(event)">
+      <h4>Delivery & Payment Details</h4>
+      <input type="text" id="custName" placeholder="Full Name *" required />
+      <input type="tel" id="custPhone" placeholder="Phone Number (e.g. 01XXXXXXXXX) *" required />
+      <select id="deliveryZone" onchange="updateCartTotals()">
+        <option value="70">Inside Dhaka — ৳70</option>
+        <option value="130">Outside Dhaka — ৳130</option>
+      </select>
+      <textarea id="custAddress" rows="2" placeholder="Full Delivery Address *" required></textarea>
+
+      <select id="paymentMethod" onchange="toggleTrxField()">
+        <option value="Cash on Delivery">Cash on Delivery (COD)</option>
+        <option value="bKash">bKash</option>
+        <option value="Nagad">Nagad</option>
+        <option value="Rocket">Rocket</option>
+      </select>
+
+      <div id="mfsInfoBox" class="mfs-box hidden">
+        <p>Send Money to <strong>01618620876</strong> (bKash / Nagad / Rocket) & enter Transaction ID:</p>
+        <input type="text" id="trxId" placeholder="Transaction ID (TrxID)" />
+      </div>
+
+      <div class="totals-card">
+        <div class="total-row"><span>Subtotal</span><span id="subtotalText">৳0</span></div>
+        <div class="total-row"><span>Delivery</span><span id="deliveryText">৳70</span></div>
+        <div class="total-row grand"><span>Total</span><span id="grandTotalText">৳70</span></div>
+      </div>
+
+      <button type="submit" class="btn-gold full-width" id="placeOrderBtn">Confirm Order</button>
+    </form>
+  </aside>
+
+  <!-- Order Tracking Modal -->
+  <div id="trackModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Track Order</h3>
+        <button class="close-btn" onclick="closeTrackModal()">✕</button>
+      </div>
+      <p class="modal-sub">Enter your Order ID (e.g. ELX-48291) or Phone Number:</p>
+      <div class="track-input-row">
+        <input type="text" id="trackQuery" placeholder="ELX-XXXXX or 01XXXXXXXXX" />
+        <button class="btn-gold" onclick="trackOrder()">Search</button>
+      </div>
+      <div id="trackResult" class="track-result"></div>
+    </div>
+  </div>
+
+  <!-- Product Quick View Modal -->
+  <div id="productModal" class="modal-backdrop hidden">
+    <div class="modal-card product-detail-modal">
+      <button class="close-btn modal-top-close" onclick="closeProductModal()">✕</button>
+      <div id="productModalBody"></div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

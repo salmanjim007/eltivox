@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELTRIVOX — Admin Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="admin-body">
+  <!-- Admin Login Gate -->
+  <div id="adminLoginSection" class="admin-login-wrap">
+    <div class="admin-login-card">
+      <p class="eyebrow">MERCHANT ACCESS</p>
+      <h1>ELTRIVOX</h1>
+      <p class="muted">Sign in with your authorized admin account (salmanjim044@gmail.com)</p>
+      <form onsubmit="adminLogin(event)">
+        <input type="email" id="adminEmail" value="salmanjim044@gmail.com" placeholder="Admin Email" required />
+        <input type="password" id="adminPassword" placeholder="Password" required />
+        <button type="submit" class="btn-gold full-width">Enter Studio</button>
+      </form>
+      <p id="loginError" class="error-text"></p>
+      <a href="index.html" class="back-store-link">← Return to Storefront</a>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard -->
+  <div id="adminDashboard" class="hidden">
+    <header class="navbar">
+      <div class="container nav-inner">
+        <div class="brand-logo">ELTRIVOX <span class="badge-gold">STUDIO</span></div>
+        <div class="nav-actions">
+          <a href="index.html" target="_blank" class="btn-outline">View Live Store</a>
+          <button class="btn-gold" onclick="adminLogout()">Sign Out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container admin-main">
+      <!-- Stats Overview -->
+      <div class="admin-stats">
+        <div class="stat-box"><span>Total Categories</span><strong id="statCats">0</strong></div>
+        <div class="stat-box"><span>Total Products</span><strong id="statProds">0</strong></div>
+        <div class="stat-box"><span>Total Orders</span><strong id="statOrders">0</strong></div>
+        <div class="stat-box"><span>Revenue (Delivered/Confirmed)</span><strong id="statRev">৳0</strong></div>
+      </div>
+
+      <div class="admin-grid">
+        <!-- 1. Dynamic Category Manager -->
+        <section class="admin-panel">
+          <h2>1. Manage Categories</h2>
+          <p class="muted">Create any category (e.g., Watches, Perfumes, Menswear, Tech, Bags).</p>
+          <form class="inline-form" onsubmit="addCategory(event)">
+            <input type="text" id="newCategoryName" placeholder="New Category Name" required />
+            <button type="submit" class="btn-gold">Add</button>
+          </form>
+          <div id="adminCategoryList" class="chip-list"></div>
+        </section>
+
+        <!-- 2. Add / Edit Product -->
+        <section class="admin-panel">
+          <h2 id="productFormTitle">2. Add New Product</h2>
+          <form id="productForm" onsubmit="saveProduct(event)">
+            <input type="hidden" id="editProductId" />
+            <input type="text" id="prodTitle" placeholder="Product Title *" required />
+            <div class="two-col">
+              <select id="prodCategory" required>
+                <option value="">Select Category *</option>
+              </select>
+              <input type="number" id="prodPrice" placeholder="Price in BDT *" required />
+            </div>
+            <div class="two-col">
+              <input type="number" id="prodComparePrice" placeholder="Original Price (Optional)" />
+              <input type="number" id="prodStock" placeholder="Stock Quantity *" value="10" required />
+            </div>
+            <input type="text" id="prodVariants" placeholder="Sizes / Variants (comma separated, e.g. S, M, L or Black, Gold)" />
+            <input type="url" id="prodImage" placeholder="Image URL (https://...) *" required />
+            <textarea id="prodDesc" rows="2" placeholder="Short Luxury Product Description"></textarea>
+            <div class="two-col">
+              <button type="submit" class="btn-gold">Save Product</button>
+              <button type="button" class="btn-outline" onclick="resetProductForm()">Clear</button>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <!-- 3. Product Inventory List -->
+      <section class="admin-panel full-panel">
+        <h2>3. Product Catalog (<span id="prodListCount">0</span>)</h2>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Image</th>
+                <th>Product</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminProductTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 4. Customer Orders -->
+      <section class="admin-panel full-panel">
+        <h2>4. Customer Orders (<span id="orderListCount">0</span>)</h2>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Payment</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="adminOrderTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
